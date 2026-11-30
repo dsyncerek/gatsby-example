@@ -1,7 +1,22 @@
 version: 2
 updates:
+  # Portfolio project: only security updates (open-pull-requests-limit: 0 disables regular version updates).
   - package-ecosystem: npm
-    directory: '/'
+    directory: /
     schedule:
       interval: monthly
-    open-pull-requests-limit: 99
+    open-pull-requests-limit: 0
+    ignore:
+      # eslint-plugin-react and eslint-plugin-jsx-a11y do not support ESLint 10 yet.
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@eslint/js'
+        update-types: ['version-update:semver-major']
+      # typescript-eslint supports TypeScript < 6.1.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
